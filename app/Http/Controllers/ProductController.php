@@ -7,12 +7,14 @@ use App\Http\Resources\ProductResource;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller {
+    
+    // lista todos os produtos em estoque (collection)
     public function index() {
-        return Product::all();
+        return ProductResource::collection(Product::all());
     }
 
     
-    //Isso aqui cria um novo request (post) p/ api de um produto
+    //isso aqui cria um novo request (post) p/ api de um produto
     public function store(ProductRequest $request) {
         // Validação básica direta no controller para testar rápido
         $data = $request->validate([
@@ -26,9 +28,9 @@ class ProductController extends Controller {
         return Product::create($data);
     }
 
-    public function show (Product $product)
+    public function show (Product $produto)
     {
-        return new ProductResource($product);
+        return new ProductResource($produto);
     }
 
     public function update(ProductRequest $request, Product $produto)
@@ -39,8 +41,9 @@ class ProductController extends Controller {
         return new ProductResource($produto);
     }
 
-    public function destroy(Product $product){
-        $product->delete();
-        return response()->json(['message' => 'Deletado com sucesso'], 204);
+    public function destroy(Product $produto){
+        $produto = Product::findOrFail($id);
+        $produto->delete();
+        return response()->json(null, 204);
     }
 }
