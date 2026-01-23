@@ -59,6 +59,6 @@ A API pode ser testada em `http://localhost/api/produtos`.
 ```
 
 ## Validações implementadas
-* **numero_serie**:Obrigatório e único no sistema.
-* **quantidade**:Deve ser um número inteiro positivo.
-* **preco**:Deve ser um valor numérico.
+* **numero_serie**: Obrigatório e único no sistema.
+* **quantidade**: Deve ser um número inteiro positivo.
+* **preco**: Deve ser um valor numérico.

@@ -14,7 +14,7 @@ class ProductResource extends JsonResource
         return[
             'id' => $this->id,
             'nome_do_item' => $this->nome,
-            'marca' => $this->marca,
+            'fabricante' => $this->marca,
             'sn' => $this->numero_serie,
             'em_estoque' => $this->quantidade,
             'preco_unitario' => 'R$ ' . number_format($this->preco, 2, ',', '.')
