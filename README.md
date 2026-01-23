@@ -11,6 +11,8 @@ Esta é uma API REST desenvolvida em **Laravel 11** para o gerenciamento de inve
 
 ## Como rodar o projeto
 
+Observação: Esse código foi baseado em Laravel Sail, portanto se você usa Windows, deverá fazer o download do subsistema Linux (WSL2) para que tudo ocorra normalmente.
+
 Siga os passos abaixo para rodar:
 1. **Clonar o repositório:**
     ```bash
