@@ -29,7 +29,7 @@ class ProductRequest extends FormRequest
             'nome'         => 'required|string|max:255',
             'marca'        => 'required|string',
             'numero_serie' => $uniqueRule,
-            'quantidade'   => 'required|integer|min:0',
+            'quantidade'   => 'required|integer|min:1',
             'preco'        => 'required|numeric|min:0',
         ];
     }

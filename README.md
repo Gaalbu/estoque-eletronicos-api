@@ -31,10 +31,16 @@ Siga os passos abaixo para rodar:
     ```bash
     ./vendor/bin/sail up -d
     ```
-5. **Executar migrations:**
+5. **Executar migrations e popular o banco(Seed, opcional):**
     ```bash
-    ./vendor/bin/sail/artisan migrate
+    ./vendor/bin/sail/artisan migrate:fresh
     ```
+
+    Opcional:
+    ```bash
+    ./vendor/bin/sail/artisan migrate:fresh --seed
+    ```
+
 ## Endpoints da API
 
 A API pode ser testada em `http://localhost/api/produtos`.
