@@ -17,12 +17,17 @@ Siga os passos abaixo para rodar:
 1. **Clonar o repositório:**
     ```bash
     git clone https://github.com/Gaalbu/estoque-eletronicos-api.git
-    cd ~/estoque-eletronicos/
+    cd ~/estoque-eletronicos-api/
     ```
 
 2. **Instalar dependências:**
     ```bash
-    composer install
+    docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php83-composer:latest \
+    composer install --ignore-platform-reqs
     ```
 
 3. **Configurar ambiente:**
@@ -35,6 +40,7 @@ Siga os passos abaixo para rodar:
     ```
 5. **Executar migrations e popular o banco(Seed, opcional):**
     ```bash
+    ./vendor/bin/sail artisan key:generate
     ./vendor/bin/sail/artisan migrate:fresh
     ```
 
