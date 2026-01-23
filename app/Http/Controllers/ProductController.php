@@ -2,6 +2,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Http\Requests\ProductRequest;
+use App\Http\Resources\ProductResource;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller {
@@ -11,7 +13,7 @@ class ProductController extends Controller {
 
     
     //Isso aqui cria um novo request (post) p/ api de um produto
-    public function store(Request $request) {
+    public function store(ProductRequest $request) {
         // Validação básica direta no controller para testar rápido
         $data = $request->validate([
             'nome' => 'required',
@@ -24,13 +26,17 @@ class ProductController extends Controller {
         return Product::create($data);
     }
 
-    public function show (Product $product){
+    public function show (Product $product)
+    {
         return new ProductResource($product);
     }
 
-    public function update(ProductRequest $request, Product $product){
-        $product->update($request->validated());
-        return new ProductResource($product);
+    public function update(ProductRequest $request, Product $produto)
+    {
+        // procura o id, retorna 404 se não achar
+        $produto->update($request->validated());
+
+        return new ProductResource($produto);
     }
 
     public function destroy(Product $product){
