@@ -28,21 +28,23 @@ class ProductController extends Controller {
         return Product::create($data);
     }
 
+    // procura por id e da um toArray(formatado em ProductResource) nele
     public function show (Product $produto)
     {
         return new ProductResource($produto);
     }
 
+    // procura o id, retorna 404 se não achar
     public function update(ProductRequest $request, Product $produto)
     {
-        // procura o id, retorna 404 se não achar
+        
         $produto->update($request->validated());
 
         return new ProductResource($produto);
     }
 
+    // destrói por id procurado automaticamente pelo Laravel
     public function destroy(Product $produto){
-        $produto = Product::findOrFail($id);
         $produto->delete();
         return response()->json(null, 204);
     }

@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ProductRequest extends FormRequest
 {
-    //Precisa de validação (true)?
+    //precisa de validação, logo é true
     public function authorize(): bool
     {
         return true; 
