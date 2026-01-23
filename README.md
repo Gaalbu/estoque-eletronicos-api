@@ -41,12 +41,12 @@ Siga os passos abaixo para rodar:
 5. **Executar migrations e popular o banco(Seed, opcional):**
     ```bash
     ./vendor/bin/sail artisan key:generate
-    ./vendor/bin/sail/artisan migrate:fresh
+    ./vendor/bin/sail artisan migrate:fresh
     ```
 
     Opcional:
     ```bash
-    ./vendor/bin/sail/artisan migrate:fresh --seed
+    ./vendor/bin/sail artisan migrate:fresh --seed
     ```
 
 ## Endpoints da API
